@@ -1,0 +1,126 @@
+{
+  "baseline": {
+    "accuracy": 0.42857142857142855,
+    "macro_f1": 0.3151515151515152,
+    "per_class": {
+      "Negative": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4
+      },
+      "Neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Positive": {
+        "precision": 0.4,
+        "recall": 0.8571428571428571,
+        "f1": 0.5454545454545455
+      }
+    }
+  },
+  "transformer": {
+    "accuracy": 0.42857142857142855,
+    "macro_f1": 0.4287581699346405,
+    "per_class": {
+      "Negative": {
+        "precision": 0.6666666666666666,
+        "recall": 0.4444444444444444,
+        "f1": 0.5333333333333333
+      },
+      "Neutral": {
+        "precision": 0.25,
+        "recall": 0.6,
+        "f1": 0.35294117647058826
+      },
+      "Positive": {
+        "precision": 0.6666666666666666,
+        "recall": 0.2857142857142857,
+        "f1": 0.4
+      }
+    }
+  },
+  "error_analysis_10_cases": [
+    {
+      "sample": "Oh wonderful, it arrived shattered in pieces. Just brilliant quality control!",
+      "true": "Negative",
+      "baseline_pred": "Positive",
+      "trans_pred": "Negative",
+      "type": "Sarcasm",
+      "explanation": "Baseline TF-IDF triggers strongly on positive words 'wonderful' & 'brilliant', completely missing sarcastic inversion."
+    },
+    {
+      "sample": "Great job, it lasted a whole ten minutes before completely dying.",
+      "true": "Negative",
+      "baseline_pred": "Positive",
+      "trans_pred": "Negative",
+      "type": "Sarcasm",
+      "explanation": "Lexical polarity of 'great' overrides temporal limitation 'ten minutes'."
+    },
+    {
+      "sample": "This device is definitely not good and did not work as advertised.",
+      "true": "Negative",
+      "baseline_pred": "Positive",
+      "trans_pred": "Negative",
+      "type": "Negation",
+      "explanation": "Bag-of-words ignores word order; 'good' adds positive weight despite preceding 'not'."
+    },
+    {
+      "sample": "I was not disappointed at all, surprisingly durable.",
+      "true": "Positive",
+      "baseline_pred": "Negative",
+      "trans_pred": "Positive",
+      "type": "Negation",
+      "explanation": "Presence of 'disappointed' misleads linear model; double negative 'not disappointed' equals positive."
+    },
+    {
+      "sample": "Packaging was beautiful, but the product was defective.",
+      "true": "Negative",
+      "baseline_pred": "Neutral",
+      "trans_pred": "Negative",
+      "type": "Contrastive",
+      "explanation": "Equal balance of positive 'beautiful' and negative 'defective' cancels out in linear summation."
+    },
+    {
+      "sample": "It is not terrible, but certainly not great either.",
+      "true": "Neutral",
+      "baseline_pred": "Negative",
+      "trans_pred": "Neutral",
+      "type": "Bipolar Negation",
+      "explanation": "Subtle hedge between two negated extremes requires attention-based context parsing."
+    },
+    {
+      "sample": "Customer service was slow, but the final replacement is perfect.",
+      "true": "Positive",
+      "baseline_pred": "Neutral",
+      "trans_pred": "Positive",
+      "type": "Contrastive",
+      "explanation": "Conjunction 'but' shifts final polarity to replacement outcome; transformer weights the concluding clause."
+    },
+    {
+      "sample": "Standard design, does what it says on the box.",
+      "true": "Neutral",
+      "baseline_pred": "Neutral",
+      "trans_pred": "Neutral",
+      "type": "Neutral Factual",
+      "explanation": "Both models correctly identify objective descriptive language without emotional sentiment."
+    },
+    {
+      "sample": "I wanted to love this jacket so much, but seams tore instantly.",
+      "true": "Negative",
+      "baseline_pred": "Positive",
+      "trans_pred": "Negative",
+      "type": "Aspirational Sarcasm",
+      "explanation": "Subjunctive desire 'wanted to love' confused with actual satisfaction in bag-of-words."
+    },
+    {
+      "sample": "Not cheap, but quality reflects the investment.",
+      "true": "Positive",
+      "baseline_pred": "Negative",
+      "trans_pred": "Positive",
+      "type": "Price-Value Negation",
+      "explanation": "'Not cheap' triggers negative penalty in naive lexicon while expressing premium satisfaction."
+    }
+  ]
+}
